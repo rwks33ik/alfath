@@ -5554,3 +5554,54 @@ window.AlFath = window.AlFath || {};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })(window.AlFath);
+
+/* إحصائيات: الزيارة تُحتسب فقط بعد تأكيد نجاح الخادم، مع إعادة المحاولة */
+(function () {
+  var ENDPOINT = '/api/track';
+  var vid = '';
+  try {
+    vid = localStorage.getItem('alfath.vid') || '';
+    if (!/^[a-z0-9]{8,64}$/i.test(vid)) {
+      var raw = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Math.random().toString(36).slice(2) + Date.now().toString(36));
+      vid = raw.replace(/-/g, '');
+      localStorage.setItem('alfath.vid', vid);
+    }
+  } catch (e) { vid = ''; }
+
+  function sleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+
+  /* يرجع true فقط إذا أكّد الخادم نجاح التسجيل */
+  function send(type, retries) {
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: type, vid: vid }),
+      keepalive: true
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (!d || d.ok !== true) throw new Error('server rejected');
+      return true;
+    }).catch(function (err) {
+      if (retries > 0) return sleep(2000).then(function () { return send(type, retries - 1); });
+      console.warn('[tracking] ' + type + ' failed:', err && err.message);
+      return false;
+    });
+  }
+
+  var visitPending = false;
+  function trackVisit() {
+    if (visitPending) return;
+    try { if (sessionStorage.getItem('alfath.visit') === 'ok') return; } catch (e) {}
+    visitPending = true;
+    send('visit', 2).then(function (ok) {
+      visitPending = false;
+      if (ok) { try { sessionStorage.setItem('alfath.visit', 'ok'); } catch (e) {} }
+    });
+  }
+
+  window.addEventListener('appinstalled', function () { send('install', 2); });
+  if (document.readyState === 'complete') trackVisit();
+  else window.addEventListener('load', trackVisit);
+})();
