@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة المشرف</title>
+<style>
+  body { margin:0; font-family: system-ui, sans-serif; background:#0b1220; color:#e5e7eb; }
+  .wrap { max-width:640px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:1.3rem; margin:0 0 16px; color:#D4AF37; }
+  .card { background:#111827; border:1px solid #1f2937; border-radius:16px; padding:16px; margin-bottom:14px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .stat b { display:block; font-size:1.5rem; color:#D4AF37; }
+  .stat span { font-size:.8rem; opacity:.75; }
+  .bars { display:flex; align-items:flex-end; gap:6px; height:160px; margin-top:8px; }
+  .bar { flex:1; background:#D4AF37; border-radius:6px 6px 0 0; min-height:2px; position:relative; }
+  .bar em { position:absolute; top:-18px; left:0; right:0; text-align:center; font-size:.7rem; font-style:normal; }
+  .lbl { display:flex; gap:6px; margin-top:6px; }
+  .lbl span { flex:1; text-align:center; font-size:.6rem; opacity:.6; direction:ltr; }
+  input, button { font:inherit; padding:11px 14px; border-radius:12px; border:1px solid #1f2937; background:#0b1220; color:#e5e7eb; width:100%; box-sizing:border-box; margin-bottom:10px; }
+  button { background:#D4AF37; color:#000; font-weight:700; border:0; cursor:pointer; }
+  .err { color:#f87171; font-size:.9rem; min-height:1.2em; }
+  .hide { display:none; }
+  .row { display:flex; justify-content:space-between; align-items:center; }
+  .ghost { background:transparent; color:#9ca3af; border:1px solid #1f2937; width:auto; padding:6px 12px; font-weight:400; margin:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="login" class="card">
+    <h1>لوحة المشرف</h1>
+    <input id="u" placeholder="اسم المستخدم" autocomplete="username">
+    <input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+    <button id="go">دخول</button>
+    <div id="lerr" class="err"></div>
+  </div>
+
+  <div id="dash" class="hide">
+    <div class="row" style="margin-bottom:14px">
+      <h1 style="margin:0">إحصائيات منصة الفتح</h1>
+      <button class="ghost" id="out">خروج</button>
+    </div>
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><b id="sv">0</b><span>إجمالي الزيارات</span></div>
+        <div class="stat"><b id="su">0</b><span>زوار مختلفون</span></div>
+        <div class="stat"><b id="si">0</b><span>تثبيتات التطبيق</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row"><b>آخر 14 يوم</b><button class="ghost" id="refresh">تحديث</button></div>
+      <div class="bars" id="bars"></div>
+      <div class="lbl" id="lbl"></div>
+    </div>
+    <div id="derr" class="err"></div>
+  </div>
+
+</div>
+<script>
+  var auth = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function load() {
+    $('derr').textContent = '';
+    fetch('/api/admin/stats', { headers: { Authorization: auth } })
+      .then(function (r) {
+        if (r.status === 401) throw new Error('auth');
+        if (!r.ok) throw new Error('fail');
+        return r.json();
+      })
+      .then(function (d) {
+        $('sv').textContent = d.visits;
+        $('su').textContent = d.uniqueVisitors;
+        $('si').textContent = d.installs;
+        var max = Math.max.apply(null, d.daily.map(function (x) { return x.count; }).concat([1]));
+        $('bars').innerHTML = d.daily.map(function (x) {
+          var h = Math.round((x.count / max) * 100);
+          return '<div class="bar" style="height:' + h + '%"><em>' + (x.count || '') + '</em></div>';
+        }).join('');
+        $('lbl').innerHTML = d.daily.map(function (x) { return '<span>' + x.day.slice(5) + '</span>'; }).join('');
+        $('login').classList.add('hide');
+        $('dash').classList.remove('hide');
+      })
+      .catch(function (e) {
+        if (e.message === 'auth') {
+          $('lerr').textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+          $('login').classList.remove('hide');
+          $('dash').classList.add('hide');
+          auth = null;
+        } else {
+          $('derr').textContent = 'تعذر جلب الإحصائيات، تأكد من إعداد قاعدة البيانات';
+        }
+      });
+  }
+
+  $('go').onclick = function () {
+    auth = 'Basic ' + btoa(unescape(encodeURIComponent($('u').value + ':' + $('p').value)));
+    $('p').value = '';
+    load();
+  };
+  $('p').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('go').click(); });
+  $('refresh').onclick = load;
+  $('out').onclick = function () { auth = null; $('dash').classList.add('hide'); $('login').classList.remove('hide'); $('lerr').textContent = ''; };
+</script>
+</body>
+</html>
