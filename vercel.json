@@ -1,0 +1,110 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/v1",
+      "destination": "/api/rest?route=index"
+    },
+    {
+      "source": "/api/v1/",
+      "destination": "/api/rest?route=index"
+    },
+    {
+      "source": "/api/v1/index.json",
+      "destination": "/api/rest?route=index"
+    },
+    {
+      "source": "/api/v1/ayah/:s/:a",
+      "destination": "/api/rest?route=ayah&s=:s&a=:a"
+    },
+    {
+      "source": "/api/v1/surah/:n",
+      "destination": "/api/rest?route=surah&n=:n"
+    },
+    {
+      "source": "/api/v1/search",
+      "destination": "/api/rest?route=search"
+    },
+    {
+      "source": "/api/v1/random/:type",
+      "destination": "/api/rest?route=random&type=:type"
+    },
+    {
+      "source": "/api/v1/prayer-times",
+      "destination": "/api/rest?route=prayer"
+    },
+    {
+      "source": "/api/v1/quran.json",
+      "destination": "/quran.json"
+    },
+    {
+      "source": "/api/v1/:file",
+      "destination": "/apidata/v1/:file"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, HEAD, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/apidata/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, HEAD, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400"
+        }
+      ]
+    },
+    {
+      "source": "/quran.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, HEAD, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/rest.js": {
+      "includeFiles": "**/*.json"
+    }
+  }
+}

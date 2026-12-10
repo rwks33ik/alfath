@@ -1,0 +1,7 @@
+{
+  "name": "alfath-admin",
+  "private": true,
+  "dependencies": {
+    "@vercel/kv": "^2.0.0"
+  }
+}

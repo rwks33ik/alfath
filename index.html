@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-font="default">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="منصة الفتح">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+
+  <title>منصة الفتح | القرآن والأذكار وأوقات الصلاة والتفسير</title>
+  <meta name="description" content="منصة الفتح: القرآن والأذكار وأوقات الصلاة والأذان والأحاديث والأدعية والتفسير والتجويد والرقية الشرعية بدون إنترنت، مع API إسلامي مجاني للمطورين." />
+  <meta name="keywords" content="القرآن الكريم, المصحف الشريف, تلاوة القرآن, استماع القرآن, تحميل القرآن mp3, قرآن بدون انترنت, أذكار الصباح والمساء, أذكار النوم, أذكار بعد الصلاة, أوقات الصلاة, مواقيت الصلاة, الأذان, اتجاه القبلة, بوصلة القبلة, أحاديث نبوية, شرح الأحاديث, أدعية مأثورة, أسماء الله الحسنى, تفسير القرآن, تفسير الميسر, تفسير ابن كثير, تفسير السعدي, أحكام التجويد, تعلم التجويد, الرقية الشرعية, رقية شرعية بالصوت, قصص الأنبياء, السيرة النبوية, إذاعة القرآن الكريم, أسئلة دينية, عداد التسبيح, موقع إسلامي, تطبيق إسلامي, منصة الفتح, Quran, Islamic app, prayer times, adhan, azkar, hadith, dua, tafsir, tajweed, ruqyah, Al-Fath Platform, API إسلامي, API القرآن, واجهة برمجية للقرآن, API للمطورين, API الأحاديث النبوية, API أوقات الصلاة, API الأذكار, API مجاني, JSON القرآن الكريم, Quran API, Islamic API, free Islamic API, hadith API, prayer times API, azkar API, Quran JSON" />
+  <meta name="author" content="منصة الفتح - Al-Fath Platform" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="application-name" content="منصة الفتح" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="language" content="Arabic" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alfathplatform.vercel.app/" />
+  <meta property="og:title" content="منصة الفتح | القرآن والأذكار وأوقات الصلاة والتفسير" />
+  <meta property="og:description" content="منصة الفتح: القرآن والأذكار وأوقات الصلاة والأذان والأحاديث والأدعية والتفسير والتجويد والرقية الشرعية بدون إنترنت، مع API إسلامي مجاني للمطورين." />
+  <meta property="og:image" content="https://alfathplatform.vercel.app/og-image.jpg" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="منصة الفتح | Al-Fath Platform" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="منصة الفتح | القرآن والأذكار وأوقات الصلاة والتفسير" />
+  <meta name="twitter:description" content="منصة الفتح: القرآن والأذكار وأوقات الصلاة والأذان والأحاديث والأدعية والتفسير والتجويد والرقية الشرعية بدون إنترنت، مع API إسلامي مجاني للمطورين." />
+  <meta name="twitter:image" content="https://alfathplatform.vercel.app/og-image.jpg" />
+
+  <link rel="canonical" href="https://alfathplatform.vercel.app/" />
+  <link rel="alternate" hreflang="ar" href="https://alfathplatform.vercel.app/" />
+  <link rel="alternate" hreflang="x-default" href="https://alfathplatform.vercel.app/" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://alfathplatform.vercel.app/#website",
+        "url": "https://alfathplatform.vercel.app/",
+        "name": "منصة الفتح",
+        "alternateName": [
+          "Al-Fath Platform",
+          "الفتح"
+        ],
+        "inLanguage": "ar",
+        "description": "منصة الفتح: القرآن والأذكار وأوقات الصلاة والأذان والأحاديث والأدعية والتفسير والتجويد والرقية الشرعية بدون إنترنت، مع API إسلامي مجاني للمطورين.",
+        "publisher": {
+          "@id": "https://alfathplatform.vercel.app/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://alfathplatform.vercel.app/#org",
+        "name": "منصة الفتح",
+        "alternateName": "Al-Fath Platform",
+        "url": "https://alfathplatform.vercel.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://alfathplatform.vercel.app/favicon-192x192.png"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://alfathplatform.vercel.app/#app",
+        "name": "منصة الفتح",
+        "url": "https://alfathplatform.vercel.app/",
+        "description": "منصة الفتح: القرآن والأذكار وأوقات الصلاة والأذان والأحاديث والأدعية والتفسير والتجويد والرقية الشرعية بدون إنترنت، مع API إسلامي مجاني للمطورين.",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "browserRequirements": "يتطلب متصفحاً حديثاً يدعم JavaScript",
+        "inLanguage": "ar",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://alfathplatform.vercel.app/#org"
+        },
+        "keywords": "القرآن الكريم, المصحف الشريف, أذكار الصباح والمساء, أوقات الصلاة, اتجاه القبلة, أحاديث نبوية, أدعية, تفسير القرآن, أحكام التجويد, الرقية الشرعية, أسماء الله الحسنى, قصص الأنبياء, إذاعة القرآن, API إسلامي, Quran API, واجهة برمجية للقرآن",
+        "featureList": [
+          "المصحف الشريف مع الاستماع لعشرات القرّاء",
+          "تنزيل التلاوة للاستماع بدون إنترنت",
+          "أذكار الصباح والمساء والنوم مع عداد التسبيح",
+          "أوقات الصلاة حسب موقعك مع منبه الأذان",
+          "بوصلة اتجاه القبلة",
+          "الأحاديث النبوية مع الشرح",
+          "الأدعية المأثورة",
+          "أسماء الله الحسنى",
+          "تفسير الآيات (الميسر، السعدي، ابن كثير، الجلالين وغيرها)",
+          "أحكام التجويد مع اختبارات",
+          "الرقية الشرعية قراءةً واستماعاً",
+          "قصص الأنبياء والسيرة النبوية",
+          "إذاعات القرآن الكريم المباشرة",
+          "مساعد ذكي للأسئلة الدينية",
+          "API مجاني للمطورين بصيغة JSON"
+        ]
+      },
+      {
+        "@type": "WebAPI",
+        "@id": "https://alfathplatform.vercel.app/#api",
+        "name": "Al-Fath API",
+        "alternateName": [
+          "API منصة الفتح",
+          "واجهة منصة الفتح البرمجية"
+        ],
+        "description": "واجهة برمجية مجانية بصيغة JSON للمطورين: القرآن الكريم، الأحاديث النبوية، الأذكار، الأدعية، أسماء الله الحسنى، التجويد، الرقية الشرعية، القرّاء والإذاعات، ومواقيت الصلاة. بدون مفتاح وبدعم CORS.",
+        "url": "https://alfathplatform.vercel.app/api/v1",
+        "documentation": "https://alfathplatform.vercel.app/api/v1/openapi.json",
+        "inLanguage": "ar",
+        "isAccessibleForFree": true,
+        "provider": {
+          "@id": "https://alfathplatform.vercel.app/#org"
+        },
+        "termsOfService": "https://alfathplatform.vercel.app/",
+        "serviceType": "Islamic content API"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" sizes="48x48" href="https://alfathplatform.vercel.app/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://alfathplatform.vercel.app/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://alfathplatform.vercel.app/favicon-192x192.png" />
+  <link rel="shortcut icon" href="https://alfathplatform.vercel.app/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://alfathplatform.vercel.app/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script>
+  (function(){try{
+    var p=JSON.parse(localStorage.getItem('alfath.prefs')||'{}'),r=document.documentElement;
+    var t=p.theme==='light'?'light':'dark';
+    r.setAttribute('data-theme',t);
+    if(['cairo','tajawal','naskh','amiri','almarai'].indexOf(p.font)>-1)r.setAttribute('data-font',p.font);
+    var s=Number(p.scale);if(s>=85&&s<=150)r.style.setProperty('--fs',s/100);
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F8FAFC':'#0B1220');
+  }catch(e){}})();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<noscript>
+<div style="padding:24px;text-align:center;line-height:2;direction:rtl">
+<h2>منصة الفتح</h2>
+<p>القرآن الكريم، الأذكار، أوقات الصلاة، الأحاديث، الأدعية، التفسير، التجويد، الرقية الشرعية. يحتاج الموقع إلى تفعيل JavaScript ليعمل.</p>
+</div>
+</noscript>
+
+<div class="app-wrapper">
+
+  <header class="app-bar" id="appBar">
+    <div class="brand" onclick="goHome()" role="button" tabindex="0" aria-label="الرئيسية">
+      <span class="brand-mark"><i class="fas fa-mosque"></i></span>
+      <h1 class="brand-name">منصة الفتح</h1>
+    </div>
+    <div class="app-bar-actions">
+      <button class="bar-btn" id="dateBtn" type="button" aria-label="التاريخ" aria-expanded="false" aria-controls="datePop">
+        <i class="fas fa-calendar-days"></i>
+        <span class="dt-badge" id="dateNum"></span>
+      </button>
+      <button class="bar-btn" id="settingsBtn" type="button" aria-label="الإعدادات">
+        <i class="fas fa-gear"></i>
+      </button>
+      <button class="bar-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="date-pop" id="datePop" role="dialog" aria-label="التاريخ" hidden>
+    <div class="dp-day" id="dayName"></div>
+    <div class="dp-row">
+      <span class="dp-ic"><i class="fas fa-calendar-day"></i></span>
+      <span class="dp-txt"><small>التاريخ الميلادي</small><b id="gregorianDate">جاري التحميل...</b></span>
+    </div>
+    <div class="dp-row">
+      <span class="dp-ic"><i class="fas fa-moon"></i></span>
+      <span class="dp-txt"><small>التاريخ الهجري</small><b id="hijriDate">جاري التحميل...</b></span>
+    </div>
+  </div>
+
+  <div class="header" id="mainHeader" hidden></div>
+
+  <div class="active-section-bar" id="activeSectionBar" style="display:none;">
+    <button class="active-back" onclick="goHome()" aria-label="رجوع">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+    <div class="active-icon" id="activeIcon"><i class="fas fa-home"></i></div>
+    <div class="active-info">
+      <div class="active-title" id="activeTitle">الرئيسية</div>
+      <div class="active-desc" id="activeDesc">استكشف محتوى الموقع</div>
+    </div>
+        <button type="button" class="active-frame-btn" id="mushafDownloadsBtn" style="display:none;margin-inline-start:8px" aria-label="تنزيلاتي" title="تنزيلاتي">
+      <i class="fas fa-download"></i>
+    </button>
+    <div class="mushaf-frame-panel" id="mushafFramePanel" style="display:none;">
+      <div class="mf-title"><i class="fas fa-palette"></i> لون إطار المصحف</div>
+      <div id="mushafFrameBtns" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+        <button type="button" data-mframe-set="classic-gold" aria-pressed="false"><i class="fas fa-square" style="color:#C69738"></i> ذهبي مصحفي</button>
+        <button type="button" data-mframe-set="madinah-green" aria-pressed="false"><i class="fas fa-square" style="color:#15803D"></i> أخضر مدني</button>
+        <button type="button" data-mframe-set="royal-blue" aria-pressed="false"><i class="fas fa-square" style="color:#1E40AF"></i> أزرق ملكي</button>
+        <button type="button" data-mframe-set="sky-cyan" aria-pressed="false"><i class="fas fa-square" style="color:#0284C7"></i> لبني سماوي</button>
+        <button type="button" data-mframe-set="ivory-sand" aria-pressed="false"><i class="fas fa-square" style="color:#D97706"></i> عاجي رملي</button>
+        <button type="button" data-mframe-set="night-gold" aria-pressed="true"><i class="fas fa-square" style="color:#EAB308"></i> ليلي ذهبي</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="view-container" id="mainView">
+
+    <div id="homeView" class="view fade-in">
+
+      <section class="hero-card" aria-labelledby="heroTitle">
+        <div class="hero-content">
+          <span class="hero-badge"><i class="fas fa-star"></i> منصة إسلامية شاملة</span>
+          <h2 id="heroTitle">أرح قلبك</h2>
+          <p class="hero-ayah" id="heroAyah">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
+          <div class="hero-actions">
+            <button class="hero-btn" onclick="playRandom()">
+              <i class="fas fa-play"></i>
+              <span>تشغيل تلاوة عشوائية</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-decoration" aria-hidden="true">
+          <i class="fas fa-mosque"></i>
+        </div>
+      </section>
+
+      <section class="grid-menu" aria-label="أقسام المنصة">
+
+        <button class="menu-item mi-quran" onclick="showSection('quran','المصحف الشريف','قراءة واستماع','fa-book-quran')">
+          <div class="menu-icon"><i class="fas fa-book-quran"></i></div>
+          <div class="menu-info">
+            <h3>المصحف الشريف</h3>
+            <span>قراءة واستماع</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item mi-azkar" onclick="showSection('azkar','الأذكار','أذكار الصباح والمساء','fa-hands-praying')">
+          <div class="menu-icon"><i class="fas fa-hands-praying"></i></div>
+          <div class="menu-info">
+            <h3>الأذكار</h3>
+            <span>صباح ومساء ونوم</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item mi-hadith" onclick="showSection('hadith','الأحاديث النبوية','حديث عشوائي مع الشرح','fa-book-open')">
+          <div class="menu-icon"><i class="fas fa-book-open"></i></div>
+          <div class="menu-info">
+            <h3>الأحاديث</h3>
+            <span>مع الشرح</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item mi-dua" onclick="showSection('dua','الأدعية المأثورة','أدعية من القرآن والسنة','fa-hands-praying')">
+          <div class="menu-icon"><i class="fas fa-hands"></i></div>
+          <div class="menu-info">
+            <h3>الأدعية</h3>
+            <span>من القرآن</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item mi-prayer" onclick="showSection('prayer','أوقات الصلاة','مواقيت وبوصلة القبلة','fa-clock')">
+          <div class="menu-icon"><i class="fas fa-clock"></i></div>
+          <div class="menu-info">
+            <h3>أوقات الصلاة</h3>
+            <span>مواقيت وبوصلة</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item mi-questions" onclick="showSection('questions','أسئلة دينية','أسئلة عشوائية كل مرة','fa-question-circle')">
+          <div class="menu-icon"><i class="fas fa-question-circle"></i></div>
+          <div class="menu-info">
+            <h3>أسئلة دينية</h3>
+            <span>سؤال جديد</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item mi-prophets" onclick="showSection('prophets','قصص الأنبياء','عبر وعظات','fa-user-check')">
+          <div class="menu-icon"><i class="fas fa-user-check"></i></div>
+          <div class="menu-info">
+            <h3>قصص الأنبياء</h3>
+            <span>عبر وعظات</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item mi-qstories" onclick="showSection('quranStories','قصص من القرآن','قصص وعبر من القرآن','fa-scroll')">
+          <div class="menu-icon"><i class="fas fa-scroll"></i></div>
+          <div class="menu-info">
+            <h3>قصص القرآن</h3>
+            <span>عبر وعظات</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item mi-radio" onclick="showSection('radios','إذاعات مباشرة','12 إذاعة قرآنية','fa-broadcast-tower')">
+          <div class="menu-icon"><i class="fas fa-broadcast-tower"></i></div>
+          <div class="menu-info">
+            <h3>إذاعات مباشرة</h3>
+            <span>بث حي</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item mi-lessons" onclick="showSection('lessons','دروس الإسلام','تعلم دينك','fa-graduation-cap')">
+          <div class="menu-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="menu-info">
+            <h3>دروس الإسلام</h3>
+            <span>خطوة بخطوة</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item menu-item--wide mi-seerah" onclick="showSection('seerah','السيرة النبوية','تعرف على حياة خير البشر ﷺ','fa-star-of-life')">
+          <div class="menu-icon"><i class="fas fa-star-of-life"></i></div>
+          <div class="menu-info">
+            <h3>السيرة النبوية</h3>
+            <span>قصة حياة خير البشر ﷺ</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item menu-item--wide mi-asmaa" onclick="showSection('asmaa','أسماء الله الحسنى','تعرف على أسماء الله وصفاته','fa-heart')">
+          <div class="menu-icon"><i class="fas fa-heart"></i></div>
+          <div class="menu-info">
+            <h3>أسماء الله الحسنى</h3>
+            <span>99 اسماً وصفة</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item menu-item--wide mi-qstories" onclick="showSection('tajweed','أحكام التجويد','تعلّم أحكام التلاوة مع الأمثلة','fa-microphone-lines')">
+          <div class="menu-icon"><i class="fas fa-microphone-lines"></i></div>
+          <div class="menu-info">
+            <h3>التجويد</h3>
+            <span>أحكام التلاوة وتدريبات</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item menu-item--wide mi-quran" onclick="showSection('tafseer','تفسير الآيات','اكتب آية أو رقمها واقرأ تفسيرها','fa-book-open-reader')">
+          <div class="menu-icon"><i class="fas fa-book-open-reader"></i></div>
+          <div class="menu-info">
+            <h3>التفسير</h3>
+            <span>اكتب أي آية ويظهر تفسيرها</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+        <button class="menu-item menu-item--wide mi-seerah" onclick="showSection('ruqyah','الرقية الشرعية','قراءة واستماع للتحصين والاستشفاء','fa-shield-heart')">
+          <div class="menu-icon"><i class="fas fa-shield-heart"></i></div>
+          <div class="menu-info">
+            <h3>الرقية الشرعية</h3>
+            <span>قراءة واستماع وتحصين</span>
+          </div>
+          <i class="menu-arrow fas fa-chevron-left"></i>
+        </button>
+
+      </section>
+
+      <section aria-labelledby="recitersTitle">
+        <div class="section-head">
+          <h3 id="recitersTitle"><i class="fas fa-microphone-lines"></i> قرّاء مشاهير</h3>
+          <button class="btn-link" onclick="showSection('quran','المصحف الشريف','قراءة واستماع','fa-book-quran')">
+            عرض الكل <i class="fas fa-arrow-left"></i>
+          </button>
+        </div>
+        <div class="scroll-h" id="topReciters"></div>
+      </section>
+
+      <section class="brand-footer-card ax-bar" aria-label="عن منصة الفتح" style="margin-top:16px">
+        <details>
+          <summary>ما هي منصة الفتح؟</summary>
+          <div style="margin-top:10px;line-height:2;font-size:.88rem;color:var(--text-soft)">
+            <p style="margin:0 0 8px">منصة الفتح موقع وتطبيق إسلامي مجاني يجمع في مكان واحد: <strong>المصحف الشريف</strong> بأصوات عشرات القرّاء مع إمكانية <strong>تنزيل التلاوة للاستماع بدون إنترنت</strong>، و<strong>أذكار الصباح والمساء والنوم</strong> وبعد الصلاة مع عداد التسبيح، و<strong>أوقات الصلاة</strong> حسب موقعك مع <strong>منبه الأذان</strong> و<strong>بوصلة القبلة</strong>.</p>
+            <p style="margin:0 0 8px">كما تجد <strong>الأحاديث النبوية</strong> مع الشرح، و<strong>الأدعية المأثورة</strong>، و<strong>أسماء الله الحسنى</strong>، و<strong>تفسير القرآن</strong> (الميسر والسعدي وابن كثير والجلالين وغيرها)، و<strong>أحكام التجويد</strong> مع اختبارات، و<strong>الرقية الشرعية</strong> قراءةً واستماعاً، و<strong>قصص الأنبياء</strong> و<strong>السيرة النبوية</strong>، و<strong>إذاعات القرآن الكريم</strong> المباشرة، و<strong>مساعد ذكي</strong> يجيب عن أسئلتك الدينية. وللمطورين: <strong>API إسلامي مجاني</strong> بصيغة JSON للقرآن والأحاديث والأذكار والأدعية ومواقيت الصلاة.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="brand-footer-card ax-bar" aria-label="مميزات تثبيت التطبيق">
+        <details>
+          <summary>ما هي مميزات تثبيت التطبيق؟</summary>
+          <div style="margin-top:12px;line-height:1.9;font-size:.88rem;color:var(--text-soft)">
+            <ul style="list-style:none;margin:0;padding:0"><li style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><span style="flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#10B981"><i class="fas fa-wifi"></i></span><span><strong style="color:var(--text)">يعمل بدون إنترنت</strong><br>بعد فتح التطبيق مرة واحدة وأنت متصل، تعمل أغلب الأقسام بلا نت: المصحف، الأذكار وعداد التسبيح، الأحاديث، الأدعية، أسماء الله الحسنى، أحكام التجويد، الرقية الشرعية، قصص الأنبياء والسيرة، الأسئلة، والمساعد الذكي.</span></li><li style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><span style="flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#10B981"><i class="fas fa-clock"></i></span><span><strong style="color:var(--text)">مواقيت الصلاة بدون نت</strong><br>تُحسب على جهازك حسب موقعك المحفوظ، مع منبه الأذان وبوصلة القبلة.</span></li><li style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><span style="flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#10B981"><i class="fas fa-download"></i></span><span><strong style="color:var(--text)">تنزيل التلاوات والرقية</strong><br>حمّل السور أو الرقية بصوت القارئ، واسمعها في أي وقت بدون إنترنت.</span></li><li style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><span style="flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#10B981"><i class="fas fa-bolt"></i></span><span><strong style="color:var(--text)">يفتح فوراً وبملء الشاشة</strong><br>أيقونة على شاشتك الرئيسية، وبدون شريط المتصفح، وأسرع في الفتح لأن الملفات محفوظة على جهازك.</span></li><li style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><span style="flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#10B981"><i class="fas fa-signal"></i></span><span><strong style="color:var(--text)">يوفّر باقة الإنترنت</strong><br>لا يعيد تحميل المحتوى كل مرة، فيستهلك بيانات أقل.</span></li><li style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><span style="flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#10B981"><i class="fas fa-floppy-disk"></i></span><span><strong style="color:var(--text)">يحفظ إعداداتك</strong><br>الأحاديث المحفوظة، التنزيلات، موقعك، المظهر وحجم الخط تبقى كما هي.</span></li><li style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><span style="flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#10B981"><i class="fas fa-bell"></i></span><span><strong style="color:var(--text)">إشعار الآية والأذان</strong><br>تنبيهات وهو مفتوح على جهازك، مع إمكانية اختيار صوت الأذان.</span></li><li style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><span style="flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#10B981"><i class="fas fa-rotate"></i></span><span><strong style="color:var(--text)">تحديث تلقائي</strong><br>تصلك آخر الإضافات بدون متجر ولا تنزيل جديد.</span></li><li style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><span style="flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#10B981"><i class="fas fa-gift"></i></span><span><strong style="color:var(--text)">مجاني وخفيف</strong><br>بلا حساب ولا اشتراك، وحجمه صغير مقارنة بتطبيقات المتجر.</span></li><li style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><span style="flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#10B981"><i class="fas fa-mobile-screen"></i></span><span><strong style="color:var(--text)">على كل جهازك</strong><br>يعمل على الأندرويد والآيفون والكمبيوتر.</span></li></ul>
+            <p style="margin:4px 0 12px;font-size:.82rem;color:var(--text-muted)">ما يحتاج إنترنت: الإذاعات المباشرة، والتلاوات التي لم تنزّلها، والتفاسير التي لم تفتحها من قبل.</p>
+            <div style="font-weight:700;color:var(--text);margin-bottom:6px">كيف أثبّته؟</div>
+            <div style="margin-bottom:12px">أندرويد (Chrome): القائمة ⋮ ثم «تثبيت التطبيق».<br>آيفون (Safari): زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».<br>الكمبيوتر: أيقونة التثبيت في شريط العنوان.</div>
+            <button type="button" class="cat-btn" onclick="AlFath.install()" style="background:linear-gradient(135deg,#10B981,#059669);color:#fff;border:none;padding:10px 22px;border-radius:50px;font-weight:700;cursor:pointer"><i class="fas fa-download"></i> تثبيت الآن</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="brand-footer-card ax-bar" aria-label="النشر التلقائي في تلجرام">
+        <details>
+          <summary>كيف أفعّل النشر التلقائي؟</summary>
+          <div style="margin-top:12px;line-height:1.9;font-size:.88rem;color:var(--text-soft)">
+            <p style="margin:0 0 10px"><strong style="color:var(--text)">لتفعيل النشر التلقائي لقناتك في تلجرام:</strong></p>
+            <ol style="margin:0 0 12px;padding:0 20px 0 0">
+              <li>أضف البوت <code dir="ltr">@alfath_33bot</code> <strong>مشرفاً</strong> في قناتك مع صلاحية <strong>الإرسال</strong> في القناة.</li>
+              <li>أرسل قناتك للإدارة <code dir="ltr">@QR_l4</code> ليتم تفعيل النشر التلقائي في قناتك.</li>
+            </ol>
+            <p style="margin:0 0 10px">يُنشر في قناتك <strong>آيات وأحاديث منوعة</strong> مرتين كل يوم في أوقات محددة، والخدمة <strong>مجانية</strong>.</p>
+            <p style="margin:0 0 6px;font-size:.82rem;color:var(--text-muted)">عند الضغط على «تواصل مع الإدارة» تُفتح محادثة تلجرام برسالة جاهزة:</p>
+            <div style="background:var(--surface-2);padding:10px 12px;border-radius:12px;margin-bottom:12px">مرحبا اريد تفعيل البوت بقناتي لنشر ايات تلقائي</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="cat-btn" href="https://t.me/QR_l4?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A7%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D9%88%D8%AA%20%D8%A8%D9%82%D9%86%D8%A7%D8%AA%D9%8A%20%D9%84%D9%86%D8%B4%D8%B1%20%D8%A7%D9%8A%D8%A7%D8%AA%20%D8%AA%D9%84%D9%82%D8%A7%D8%A6%D9%8A" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#229ED9,#1b7fb0);color:#fff;border:none;padding:9px 18px;border-radius:50px;font-weight:700;text-decoration:none"><i class="fab fa-telegram"></i> تواصل مع الإدارة</a>
+              <a class="cat-btn" href="https://t.me/alfath_33bot?startchannel=true&amp;admin=post_messages" target="_blank" rel="noopener" style="padding:9px 18px;border-radius:50px;text-decoration:none"><i class="fas fa-robot"></i> إضافة البوت لقناتي</a>
+              <button type="button" class="cat-btn" onclick="AlFath.copy('مرحبا اريد تفعيل البوت بقناتي لنشر ايات تلقائي','تم نسخ الرسالة ✅')" style="padding:9px 18px;border-radius:50px;cursor:pointer"><i class="fas fa-copy"></i> نسخ الرسالة</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+            <section class="brand-footer-card" aria-label="منصة الفتح والتواصل">
+        <div class="brand-footer-head">
+          <div class="brand-mark brand-mark--lg"><i class="fas fa-mosque"></i></div>
+          <div>
+            <h3>منصة الفتح</h3>
+            <p>ابحث · اسمع · تدبّر</p>
+          </div>
+        </div>
+        <div class="brand-footer-actions">
+          <button class="brand-action" onclick="shareWebsite()">
+            <span class="brand-action__icon" style="--accent: var(--gold-500);">
+              <i class="fas fa-share-alt"></i>
+            </span>
+            <span>شارك الموقع</span>
+          </button>
+          <a class="brand-action" href="https://t.me/VlP_2P" target="_blank" rel="noopener noreferrer">
+            <span class="brand-action__icon" style="--accent: #229ED9;">
+              <i class="fab fa-telegram"></i>
+            </span>
+            <span>قناة النشر</span>
+          </a>
+          <button class="brand-action" onclick="openAyahShare()">
+            <span class="brand-action__icon" style="--accent: #8B5CF6;">
+              <i class="fas fa-share-nodes"></i>
+            </span>
+            <span>مشاركة آية</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <i class="fas fa-copyright"></i> جميع الحقوق محفوظة لدى منصة روكس 2027
+      </footer>
+    </div>
+
+    <div id="dynamicView" style="display:none;"></div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="appDrawer" role="dialog" aria-modal="true" aria-label="قائمة أقسام المنصة" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="brand-mark"><i class="fas fa-mosque"></i></span>
+    <div class="drawer-id">
+      <div class="drawer-title">منصة الفتح</div>
+      <div class="drawer-sub">قرآن وأذكار وصلاة في مكان واحد</div>
+    </div>
+    <button class="bar-btn" id="drawerClose" type="button" aria-label="إغلاق القائمة">
+      <i class="fas fa-xmark"></i>
+    </button>
+  </div>
+  <nav class="drawer-nav" id="drawerNav" aria-label="أقسام المنصة"></nav>
+  <div class="drawer-foot">
+    <button class="drawer-item" type="button" data-action="ai">
+      <span class="d-ico"><i class="fas fa-robot"></i></span>
+      <span>المساعد</span>
+    </button>
+    <button class="drawer-item" type="button" data-action="share">
+      <span class="d-ico"><i class="fas fa-share-nodes"></i></span>
+      <span>شارك</span>
+    </button>
+    <a class="drawer-item" href="https://t.me/VlP_2P" target="_blank" rel="noopener noreferrer">
+      <span class="d-ico"><i class="fab fa-telegram"></i></span>
+      <span>التليجرام</span>
+    </a>
+  </div>
+</aside>
+
+<section class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <h2 id="settingsTitle"><i class="fas fa-sliders"></i> الإعدادات</h2>
+    <div class="sheet-actions">
+      <button type="button" class="set-reset" id="resetPrefs">
+        <i class="fas fa-rotate-right"></i> إعادة ضبط
+      </button>
+      <button class="bar-btn" id="settingsClose" type="button" aria-label="إغلاق">
+        <i class="fas fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+
+  <div class="set-block">
+    <div class="set-label"><span><i class="fas fa-download"></i> التلاوات المحمّلة</span></div>
+    <button type="button" id="settingsDownloadsBtn" class="ax-btn" style="width:100%;justify-content:center">
+      <i class="fas fa-folder-open"></i> تنزيلاتي
+    </button>
+  </div>
+
+  <div class="set-block">
+    <div class="set-label"><span><i class="fas fa-palette"></i> المظهر</span></div>
+    <div class="seg" role="group" aria-label="المظهر">
+      <button type="button" data-theme-set="light" aria-pressed="false"><i class="fas fa-sun"></i> نهاري</button>
+      <button type="button" data-theme-set="dark" aria-pressed="true"><i class="fas fa-moon"></i> ليلي</button>
+    </div>
+  </div>
+
+  <div class="set-block">
+    <div class="set-label">
+      <span><i class="fas fa-text-height"></i> حجم الخط</span>
+      <span id="sizeVal">100%</span>
+    </div>
+    <div class="size-row">
+      <button type="button" class="size-btn minus" id="sizeDown" aria-label="تصغير">أ</button>
+      <input type="range" id="sizeRange" min="85" max="150" step="5" value="100" aria-label="حجم الخط">
+      <button type="button" class="size-btn plus" id="sizeUp" aria-label="تكبير">أ</button>
+    </div>
+    <div class="preview" aria-hidden="true">
+      <div class="pv-read">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+      <div class="pv-ui">هكذا سيظهر النص في جميع أقسام المنصة</div>
+    </div>
+  </div>
+
+  <div class="set-block">
+    <div class="set-label"><span><i class="fas fa-font"></i> نوع الخط</span></div>
+    <div class="font-grid" id="fontGrid" role="group" aria-label="نوع الخط">
+      <button type="button" class="font-opt" data-font-set="default" aria-pressed="true">
+        <b>الافتراضي</b><small>بسم الله الرحمن الرحيم</small>
+      </button>
+      <button type="button" class="font-opt" data-font-set="cairo" aria-pressed="false">
+        <b>القاهرة</b><small>بسم الله الرحمن الرحيم</small>
+      </button>
+      <button type="button" class="font-opt" data-font-set="tajawal" aria-pressed="false">
+        <b>تجوّل</b><small>بسم الله الرحمن الرحيم</small>
+      </button>
+      <button type="button" class="font-opt" data-font-set="almarai" aria-pressed="false">
+        <b>المراعي</b><small>بسم الله الرحمن الرحيم</small>
+      </button>
+      <button type="button" class="font-opt" data-font-set="naskh" aria-pressed="false">
+        <b>نسخ</b><small>بسم الله الرحمن الرحيم</small>
+      </button>
+      <button type="button" class="font-opt" data-font-set="amiri" aria-pressed="false">
+        <b>أميري</b><small>بسم الله الرحمن الرحيم</small>
+      </button>
+    </div>
+  </div>
+
+  <div class="set-block">
+    <div class="set-label"><span><i class="fas fa-bell"></i> إشعار الآية العشوائية</span></div>
+    <div class="seg" role="group" aria-label="إشعار الآية">
+      <button type="button" data-notify-set="on" aria-pressed="false"><i class="fas fa-bell"></i> تشغيل</button>
+      <button type="button" data-notify-set="off" aria-pressed="true"><i class="fas fa-bell-slash"></i> إيقاف</button>
+    </div>
+    <div class="set-label" style="margin-top:12px"><span><i class="fas fa-hourglass-half"></i> تكرار الظهور أثناء التصفح</span></div>
+    <div class="seg" role="group" aria-label="تكرار الإشعار" id="notifyEveryGroup">
+      <button type="button" data-notify-every="0" aria-pressed="false">مرة واحدة</button>
+      <button type="button" data-notify-every="15" aria-pressed="true">كل 15 د</button>
+      <button type="button" data-notify-every="30" aria-pressed="false">كل 30 د</button>
+    </div>
+    <div class="set-label" style="margin-top:12px"><span><i class="fas fa-mobile-screen"></i> إشعار على شاشة الهاتف</span></div>
+    <div class="seg" role="group" aria-label="إشعار على شاشة الهاتف" id="notifySysGroup">
+      <button type="button" data-notify-sys="on" aria-pressed="false"><i class="fas fa-mobile-screen"></i> تشغيل</button>
+      <button type="button" data-notify-sys="off" aria-pressed="true"><i class="fas fa-ban"></i> إيقاف</button>
+    </div>
+    <div style="margin-top:8px;font-size:.76rem;line-height:1.7;color:var(--text-muted)">يظهر الآية كإشعار على شاشة هاتفك عندما يكون التطبيق مفتوحاً في الخلفية. يلزم السماح بالإشعارات.</div>
+  </div>
+
+  <div class="set-block">
+    <div class="set-label"><span><i class="fas fa-code"></i> للمطورين</span></div>
+    <button type="button" data-open-api="1" style="width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;text-align:right">
+      <span style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(212,175,55,.15);color:var(--primary);flex:0 0 auto"><i class="fas fa-code"></i></span>
+      <span style="flex:1">API للمطورين</span>
+      <i class="fas fa-chevron-left" style="color:var(--text-muted)"></i>
+    </button>
+  </div>
+</section>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="تنقل سريع">
+  <button type="button" class="nav-item active" data-go="home">
+    <i class="fas fa-house"></i><span>الرئيسية</span>
+  </button>
+  <button type="button" class="nav-item" data-go="quran">
+    <i class="fas fa-book-quran"></i><span>المصحف</span>
+  </button>
+  <button type="button" class="nav-item" data-go="azkar">
+    <i class="fas fa-hands-praying"></i><span>الأذكار</span>
+  </button>
+  <button type="button" class="nav-item" data-go="prayer">
+    <i class="fas fa-mosque"></i><span>الصلاة</span>
+  </button>
+  <button type="button" class="nav-item" data-go="radios">
+    <i class="fas fa-broadcast-tower"></i><span>الإذاعات</span>
+  </button>
+</nav>
+
+<div class="mini-player" id="miniPlayer" onclick="openFullPlayer()">
+  <img src="" class="mp-img" id="mpImg" alt="">
+  <div class="mp-info">
+    <div class="mp-title" id="mpTitle">سورة الفاتحة</div>
+    <div class="mp-sub" id="mpSub">اختر قارئاً</div>
+  </div>
+  <button class="mp-btn" id="mpPlayBtn" onclick="event.stopPropagation(); togglePlay()" aria-label="تشغيل">
+    <i class="fas fa-play"></i>
+  </button>
+  <button class="mp-btn mp-close" id="mpCloseBtn" onclick="event.stopPropagation(); closeMiniPlayer()" aria-label="إغلاق المشغل" title="إغلاق المشغل">
+    <i class="fas fa-xmark"></i>
+  </button>
+</div>
+
+<div class="full-overlay" id="fullPlayer">
+  <div class="fo-head">
+    <button class="btn-icon" onclick="closeFullPlayer()" aria-label="إغلاق">
+      <i class="fas fa-chevron-down"></i>
+    </button>
+    <span class="fo-head-title">منصة الفتح · تلاوات قرآنية</span>
+    <div class="btn-icon" style="visibility:hidden;"></div>
+  </div>
+
+  <div class="fo-content">
+    <div class="fo-art-box" id="foArtBox">
+      <img src="" class="fo-art" id="foArt" alt="">
+    </div>
+    <h2 class="fo-title" id="foTitle">Title</h2>
+    <p class="fo-artist" id="foArtist">Artist</p>
+  </div>
+
+  <div class="fo-controls">
+    <div class="progress-area" onclick="seekAudio(event)" id="progressArea">
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <div class="times">
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+    <div class="ctrl-btns">
+      <button class="c-btn" onclick="prevTrack()" aria-label="السابق"><i class="fas fa-step-backward"></i></button>
+      <button class="play-btn-lg" id="fullPlayBtn" onclick="togglePlay()" aria-label="تشغيل">
+        <i class="fas fa-play"></i>
+      </button>
+      <button class="c-btn" onclick="nextTrack()" aria-label="التالي"><i class="fas fa-step-forward"></i></button>
+    </div>
+  </div>
+</div>
+
+<audio id="audioPlayer"></audio>
+
+<script src="reciters-data.js"></script>
+<script src="script.js"></script>
+<script src="features.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
