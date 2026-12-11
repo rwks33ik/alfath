@@ -2068,3 +2068,19 @@ body.in-section .header { display: none; }
   background: var(--surface, #111827); color: var(--primary, #D4AF37);
 }
 .ayah-share-top:active { transform: scale(0.96); }
+
+/* تبويبات الإذاعة: القرآن / الدروس */
+.rad-tabs { display: flex; gap: 8px; }
+.rad-tab {
+  flex: 1; padding: 9px 10px; border-radius: 12px; cursor: pointer;
+  font-family: inherit; font-size: .9rem; font-weight: 700;
+  border: 1px solid var(--border); background: transparent; color: var(--text);
+}
+.rad-tab.on { background: var(--primary, #D4AF37); color: #000; border-color: transparent; }
+
+/* تبويبات الإذاعة تتمرر أفقياً عند كثرة الأقسام */
+.rad-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+.rad-tab { flex: 0 0 auto; white-space: nowrap; }
+
+/* زر الرجوع في كل الأقسام: على الشمال */
+.active-back { order: 99; margin-inline-start: auto; }

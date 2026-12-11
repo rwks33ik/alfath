@@ -2321,20 +2321,24 @@ window.AlFath = window.AlFath || {};
     var i = S.ctx[S.pos], h = data()[i];
     if (!h) return '<div class="ax-card ax-muted" style="text-align:center">لا توجد أحاديث هنا بعد.</div>';
     var fav = isFav(h);
-    return '<div class="ax-card" id="axHCard">' +
-      '<div class="ax-row" style="justify-content:space-between;margin-bottom:8px"><span class="ax-tag">' + esc(S.title) + ' · ' + AF.toAr(S.pos + 1) + ' من ' + AF.toAr(S.ctx.length) + '</span>' +
+    return '<div class="ax-card" id="axHCard" style="display:flex;flex-direction:column;height:66vh;min-height:380px;box-sizing:border-box">' +
+      '<div class="ax-row" style="justify-content:space-between;margin-bottom:8px;flex:none"><span class="ax-tag">' + esc(S.title) + ' · ' + AF.toAr(S.pos + 1) + ' من ' + AF.toAr(S.ctx.length) + '</span>' +
       '<button type="button" class="ax-btn" data-hact="fav" aria-pressed="' + fav + '" style="' + (fav ? 'color:#f43f5e' : '') + '"><i class="' + (fav ? 'fas' : 'far') + ' fa-heart"></i> ' + (fav ? 'محفوظ' : 'حفظ') + '</button></div>' +
-      '<div style="font-family:Amiri,serif;font-size:1.3rem;line-height:2.1;color:var(--primary,#D4AF37);text-align:center">' + esc(h.text) + '</div>' +
-      '<div class="ax-muted" style="margin-top:10px;text-align:center">📚 ' + esc(h.source) + '</div>' +
-      '<div class="ax-tip" style="margin-top:12px"><b>💡 الشرح:</b> ' + esc(h.explanation) + '</div>' +
-      '<div class="ax-row" style="justify-content:center;margin-top:14px">' +
-        '<button type="button" class="ax-btn" data-hact="prev"' + (S.pos > 0 ? '' : ' disabled') + '><i class="fas fa-chevron-right"></i></button>' +
-        '<button type="button" class="ax-btn primary" data-hact="rand"><i class="fas fa-shuffle"></i> عشوائي</button>' +
-        '<button type="button" class="ax-btn" data-hact="next"' + (S.pos < S.ctx.length - 1 ? '' : ' disabled') + '><i class="fas fa-chevron-left"></i></button>' +
+      '<div style="flex:1;min-height:0;overflow-y:auto;padding:4px 2px">' +
+        '<div style="font-family:Amiri,serif;font-size:1.3rem;line-height:2.1;color:var(--primary,#D4AF37);text-align:center">' + esc(h.text) + '</div>' +
+        '<div class="ax-muted" style="margin-top:10px;text-align:center">📚 ' + esc(h.source) + '</div>' +
+        '<div class="ax-tip" style="margin-top:12px"><b>💡 الشرح:</b> ' + esc(h.explanation) + '</div>' +
       '</div>' +
-      '<div class="ax-row" style="justify-content:center;margin-top:10px"><button type="button" class="ax-btn" data-hact="copy"><i class="fas fa-copy"></i> نسخ</button>' +
-        '<button type="button" class="ax-btn" data-hact="share"><i class="fas fa-share-nodes"></i> مشاركة</button>' +
-        '<button type="button" class="ax-btn" data-hact="list"><i class="fas fa-list"></i> القائمة</button></div>' +
+      '<div style="flex:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border,rgba(255,255,255,.1))">' +
+        '<div class="ax-row" style="justify-content:center">' +
+          '<button type="button" class="ax-btn" data-hact="prev"' + (S.pos > 0 ? '' : ' disabled') + '><i class="fas fa-chevron-right"></i></button>' +
+          '<button type="button" class="ax-btn primary" data-hact="rand"><i class="fas fa-shuffle"></i> عشوائي</button>' +
+          '<button type="button" class="ax-btn" data-hact="next"' + (S.pos < S.ctx.length - 1 ? '' : ' disabled') + '><i class="fas fa-chevron-left"></i></button>' +
+        '</div>' +
+        '<div class="ax-row" style="justify-content:center;margin-top:8px"><button type="button" class="ax-btn" data-hact="copy"><i class="fas fa-copy"></i> نسخ</button>' +
+          '<button type="button" class="ax-btn" data-hact="share"><i class="fas fa-share-nodes"></i> مشاركة</button>' +
+          '<button type="button" class="ax-btn" data-hact="list"><i class="fas fa-list"></i> القائمة</button></div>' +
+      '</div>' +
       '</div>';
   }
 
@@ -5605,3 +5609,185 @@ window.AlFath = window.AlFath || {};
   if (document.readyState === 'complete') trackVisit();
   else window.addEventListener('load', trackVisit);
 })();
+
+
+/* ---------------------------------------------------------------------
+   12) الإذاعات والقنوات: أقسام حسب النوع، وقنوات الفيديو، وإذاعات داخل
+   قسم الحديث والأذكار أيضاً.
+   --------------------------------------------------------------------- */
+(function (AF) {
+  'use strict';
+  var esc = AF.esc;
+  var QURANGO = 'https://backup.qurango.net/radio/';
+
+  var RAW_RADIOS = [["إبراهيم الأخضر", "ibrahim_alakdar"], ["شيخ أبو بكر الشاطري", "shaik_abu_bakr_al_shatri"], ["أحمد العجمي", "ahmad_alajmy"], ["أحمد الحواشي", "ahmad_alhawashi"], ["أحمد صابر", "ahmad_saber"], ["أحمد نعينع", "ahmad_nauina"], ["أكرم العلاقمي", "akram_alalaqmi"], ["إدريس أبكر", "idrees_abkr"], ["الزين محمد أحمد", "alzain_mohammad_ahmad"], ["القارئ ياسين", "alqaria_yassen"], ["العيون الكوشي", "aloyoon_alkoshi"], ["توفيق الصايغ", "tawfeeq_assayegh"], ["جمال شاكر عبدالله", "jamal_shaker_abdullah"], ["خالد القحطاني", "khaled_alqahtani"], ["خالد عبدالكافي", "khalid_abdulkafi"], ["خليفة الطنيجي", "khalifa_altunaiji"], ["سعد الغامدي", "saad_alghamdi"], ["سعود الشريم", "saud_alshuraim"], ["سهل ياسين", "sahl_yassin"], ["زكي داغستاني", "zaki_daghistani"], ["سيد رمضان", "sayeed_ramadan"], ["شيرزاد عبدالرحمن طاهر", "shirazad_taher"], ["صابر عبدالحكم", "saber_abdulhakm"], ["صلاح البدير", "salah_albudair"], ["صلاح الهاشم", "salah_alhashim"], ["صلاح بو خاطر", "slaah_bukhatir"], ["عادل ريان", "adel_ryyan"], ["عبدالبارئ الثبيتي", "abdelbari_altoubayti"], ["عبدالبارئ محمد", "abdulbari_mohammad"], ["عبدالباسط عبدالصمد - مجوّدة", "abdulbasit_abdulsamad_mojawwad"], ["عبدالباسط عبدالصمد - ورش", "abdulbasit_abdulsamad_warsh"], ["عبدالباسط عبدالصمد", "abdulbasit_abdulsamad"], ["عبدالرحمن السديس", "abdulrahman_alsudaes"], ["عبدالعزيز الأحمد", "abdul_aziz_alahmad"], ["عبدالله المطرود", "abdullah_almattrod"], ["عبدالله بصفر", "abdullah_basfer"], ["عبدالله خياط", "abdullah_khayyat"], ["عبدالله عواد الجهني", "abdullah_aljohany"], ["عبدالرشيد صوفي - خلف", "abdulrasheed_soufi_khalaf"], ["عبدالرشيد صوفي - عاصي", "abdulrasheed_soufi_assosi"], ["عبدالمحسن الحارثي", "abdulmohsin_alharthy"], ["عبدالمحسن القاسم", "abdulmohsen_alqasim"], ["عبدالمحسن العبيكان", "abdulmohsin_alobaikan"], ["عبدالهادي أحمد كناكري", "abdulhadi_kanakeri"], ["عبدالودود حنيف", "abdulwadood_haneef"], ["علي بن عبدالرحمن الحذيفي", "ali_alhuthaifi"], ["علي الحذيفي - قالون", "ali_alhuthaifi_qalon"], ["علي جابر", "ali_jaber"], ["علي حجاج السويسي", "ali_hajjaj_alsouasi"], ["عماد زهير حافظ", "emad_hafez"], ["عمر القزابري", "omar_alqazabri"], ["فارس عباد", "fares_abbad"], ["ناصر القطامي", "nasser_alqatami"], ["نبيل الرفاعي", "nabil_al_rifay"], ["نعمة الحسان", "neamah_alhassan"], ["هاني الرفاعي", "hani_arrifai"], ["وليد النائحي", "waleed_alnaehi"], ["ياسر الدوسري", "yasser_aldosari"], ["ياسر القرشي", "yasser_alqurashi"], ["ياسر المزروعي", "yasser_almazroyee"], ["يحيى حوا", "yahya_hawwa"], ["يوسف الشويعي", "yousef_alshoaey"], ["ماهر المعيقلي", "maher"], ["محمد الطبلاوي", "mohammad_altablaway"], ["محمد اللحيدان", "mohammed_allohaidan"], ["محمد أيوب", "mohammed_ayyub"], ["محمد صالح عالم شاه", "mohammad_saleh_alim_shah"], ["محمد جبريل", "mohammed_jibreel"], ["محمد صديق المنشاوي", "mohammed_siddiq_alminshawi"], ["محمد صديق المنشاوي - مجوّدة", "mohammed_siddiq_alminshawi_mojawwad"], ["محمد عبدالكريم", "mohammad_abdullkarem"], ["محمد عبدالحكيم سعيد العبدالله - البيزي", "mohammad_alabdullah_albizi"], ["محمد عبدالحكيم سعيد العبدالله - الدوري", "mohammad_alabdullah_aldorai"], ["محمود خليل الحصري", "mahmoud_khalil_alhussary"], ["محمود خليل الحصري - مجوّدة", "mahmoud_khalil_alhussary_mojawwad"], ["محمود خليل الحصري - ورش", "mahmoud_khalil_alhussary_warsh"], ["محمود علي البنا", "mahmoud_ali__albanna"], ["محمود علي البنا - مجوّدة", "mahmoud_ali__albanna_mojawwad"], ["مشاري العفاسي", "mishary_alafasi"], ["مصطفى إسماعيل", "mustafa_ismail"], ["مصطفى اللاهوني", "mustafa_allahoni"], ["مصطفى رعد العزاوي", "mustafa_raad_alazawy"], ["مفتاح السلطني - الدوري عن أبي عمرو", "muftah_alsaltany_aldori_an_abi_amr"], ["ماهر شخاشيرو", "maher_shakhashero"], ["محمود الشيمي", "mahmood_alsheimy"], ["خالد المهنا", "khalid_almohana"], ["عادل الكلباني", "adel_alkhalbany"], ["موسى بلال", "mousa_bilal"], ["حاتم فريد الواعر", "hatem_fareed_alwaer"], ["محمود الرفاعي", "mahmood_al_rifai"], ["ابراهيم الدوسري", "ibrahim_aldosari"], ["مفتاح السلطني - الدوري", "muftah_alsaltany_aldorai"], ["جمعان العصيمي", "jamaan_alosaimi"], ["مفتاح السلطني", "muftah_alsaltany"], ["يوسف بن نوح أحمد", "yousef_bin_noah_ahmad"], ["مفتاح السلطني - ابن ذكوان", "muftah_alsaltany_ibn_thakwan_an_ibn_amr"], ["معيض الحارثي", "moeedh_alharthi"], ["محمد رشاد الشريف", "mohammad_rashad_alshareef"], ["أحمد خضر الطرابلسي", "ahmad_khader_altarabulsi"], ["أحمد الطرابلسي", "ahmed_altrabulsi"], ["عبدالله الكندري", "abdullah_alkandari"], ["أحمد عامر", "ahmed_amer"], ["محمد عثمان خان", "mohammed_osman_khan"], ["الدوكالي محمد العالم", "addokali_mohammad_alalim"], ["محمد عبدالكريم - الأصبحاني", "mohammad_abdullkarem_alasbahani"], ["الفاتح محمد الزبير", "alfateh_alzubair"], ["طارق عبدالغني دعوب", "tareq_abdulgani_daawob"], ["العامة - متنوعة لمختلف القراء", "mix"], ["تلاوات خاشعة", "salma"], ["تكبيرات العيد", "eid"], ["عبدالرحمن الماجد", "abdulrahman_almajed"], ["الفتاوى العامة", "fatwa"], ["الرقية الشرعية", "roqiah"], ["سورة البقرة - لعدد من القراء", "albaqarah"], ["تفسير القران الكريم", "tafseer"], ["خالد الجليل", "khalid_aljileel"], ["ناصر الماجد", "nasser_almajed"], ["هيثم الجدعاني", "hitham_aljadani"], ["أحمد خليل شاهين", "ahmad_shaheen"], ["عبدالله الموسى", "abdullah_almousa"], ["عبدالله الخلف", "abdullah_alkhalaf"], ["تراتيل قصيرة متميزة", "tarateel"], ["ماجد الزامل", "majed_alzamel"], ["بندر بليلة", "bandar_balilah"], ["ناصر العصفور", "nasser_alosfor"], ["محمد أيوب - قراءة مميزة", "ayyoub2"], ["أحمد ديابان", "ahmad_deban"], ["أذاعة محمد أبوسنينة", "sneineh"], ["محمد الأمين قنيوة", "qeniwa"], ["عبدالرحمن الشحات", "a_alshahhat"], ["عبدالعزيز سحيم", "a_sheim"], ["آيات السكينة", "sakeenah"], ["صور من حياة الصحابة والتابعين رضوان الله عليهم", "sahabah"], ["المختصر في تفسير القرآن الكريم", "mukhtasartafsir"], ["أذكار الصباح", "athkar_sabah"], ["أذكار المساء", "athkar_masa"], ["في ظلال السيرة النبوية - 400 حلقة", "fi_zilal_alsiyra"], ["المختصر في السيرة النبوية", "almukhtasar_fi_alsiyra"], ["كتاب الاختيارات الفقهية في مسائل العبادات والمعاملات", "alaikhtiarat_alfiqhayh_bin_baz"], ["تفسير القران الكريم - الخلاصة من تفسير الطبري", "tabri"], ["صالح الهبدان", "saleh_alhabdan"], ["ترجمة معاني القرآن باللغة الأوردية - عبدالباسط عبدالصمد", "translation_quran_urdu_basit"], ["ترجمة معاني القرآن باللغة الإسبانية", "translation_quran_spanish_afs"], ["ترجمة معاني القرآن باللغة الألبانية", "translation_quran_albanian"], ["ترجمة معاني القرآن باللغة الألمانية", "translation_quran_german"], ["ترجمة معاني القرآن باللغة الأمازيغية", "translation_quran_tamazight"], ["ترجمة معاني القرآن باللغة الأوردية - شُرَيم", "translation_quran_urdu_sds_shur"], ["ترجمة معاني القرآن باللغة الأوردية - المنشاوي", "translation_quran_urdu_minsh"], ["ترجمة معاني القرآن باللغة الإنجليزية - عبدالباسط", "translation_quran_english_basit"], ["ترجمة معاني القرآن باللغة الإنجليزية - بصفر", "translation_quran_english_bsfr"], ["ترجمة معاني القرآن باللغة الإنجليزية - والك", "translation_quran_english_walk_basit"], ["ترجمة معاني القرآن باللغة البرتغالية", "translation_quran_portuguese"], ["ترجمة معاني القرآن باللغة البوسنية", "translation_quran_bosnia"], ["ترجمة معاني القرآن باللغة التركية", "translation_quran_turkish"], ["ترجمة معاني القرآن باللغة الروسية", "translation_quran_Russia"], ["ترجمة معاني القرآن باللغة الصينية", "translation_quran_chinese"], ["ترجمة معاني القرآن باللغة الفارسية", "translation_quran_farsi"], ["ترجمة معاني القرآن باللغة الفرنسية", "translation_quran_french"], ["ترجمة معاني القرآن باللغة الكردية", "translation_quran_kurdish"], ["ترجمة معاني القرآن باللغة الكورية", "translation_quran_Korean"], ["ترجمة معاني القرآن باللغة المجرية", "translation_quran_hungarian"], ["ترجمة معاني القرآن باللغة اليونانية", "translation_quran_greek"], ["ترجمة معاني القرآن باللغة الهوسا", "Translation_Quran_Hausa"], ["سورة الملك", "Surah_Al-Mulk"], ["فضل شهر رمضان", "ramadan"], ["صحيح مسلم", "saheh-muslim"], ["صحيح البخاري", "saheh-bokharee"], ["قصص الأنبياء", "alanbiya"], ["رياض الصالحين", "riyad"], ["عبدالله البعيجان", "buajan"], ["أحمد طالب بن حميد", "a_binhameed"], ["تفسير غريب القرآن", "gareeb-quran"], ["بدر التركي", "bader"], ["هزاع البلوشي", "hazza"], ["الشمائل المحمدية", "shmaeel"], ["نورين محمد صديق", "nourin_siddig"], ["إذاعة القرآن الكريم - السعودية", "https://stream.radiojar.com/0tpy1h0kxtzuv"]];  // اسم، ومعرف البث في backup.qurango.net
+
+  /* إذاعات أُضيفت من المصادر الجديدة (بث صوتي مباشر) */
+  var EXTRA_RADIOS = [
+    { name: 'فتاوى الشيخ محمد بن صالح العثيمين', url: 'https://serverkw.quran-uni.com:8254/;stream.mp3', cat: 'fatwa' },
+    { name: 'فتاوى ابن عثيمين', url: 'https://serverkw.quran-uni.com:8254/;', cat: 'fatwa' },
+    { name: 'الشيخ شايع التميمي', url: 'https://serverkw.quran-uni.com:8264/;stream.mp3', cat: 'fatwa' },
+    { name: 'تفسير الشعراوي', url: 'https://serverkw.quran-uni.com:8202/;', cat: 'tafsir' },
+    { name: 'رياض الصالحين (إذاعة مباشرة)', url: 'https://serverkw.quran-uni.com:8308/;', cat: 'hadith' },
+    { name: 'الأدب المفرد', url: 'https://serverkw.quran-uni.com:8366/;', cat: 'hadith' },
+    { name: 'مسند الإمام أحمد', url: 'https://serverkw.quran-uni.com:8348/;', cat: 'hadith' },
+    { name: 'سنن أبي داود', url: 'https://serverkw.quran-uni.com:8310/;', cat: 'hadith' },
+    { name: 'الرقية الشرعية (إذاعة مباشرة)', url: 'https://serverkw.quran-uni.com:8028/;stream.mp3', cat: 'azkar' },
+    { name: 'المصحف المعلم للمنشاوي', url: 'https://serverkw.quran-uni.com:8242/;stream.mp3', cat: 'quran' },
+    { name: 'القرآن بترجمة معانيه للأورومية', url: 'https://serverkw.quran-uni.com:8034/;stream.mp3', cat: 'translation' }
+  ];
+
+  /* قنوات الفيديو (بث HLS) */
+  var TV_CHANNELS = [
+    { name: 'قناة القرآن الكريم', url: 'https://win.holol.com/live/quran/playlist.m3u8' },
+    { name: 'قناة السنة النبوية', url: 'https://win.holol.com/live/sunnah/playlist.m3u8' },
+    { name: 'قناة القرآن الكريم (بديل)', url: 'https://www.elahmad.com/tv/m3u8/online_live_14_tv.m3u8?id=qoran_tv&t=11111111' },
+    { name: 'قناة السنة النبوية (بديل)', url: 'https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8' }
+  ];
+
+  var CATS = [
+    ['quran', 'القرآن'], ['azkar', 'الأذكار والرقية'], ['hadith', 'الحديث'], ['fatwa', 'الفتاوى'],
+    ['tafsir', 'التفسير'], ['lessons', 'الدروس والسيرة'], ['translation', 'ترجمة المعاني'], ['tv', 'القنوات']
+  ];
+
+  function classify(n) {
+    if (/ترجمة/.test(n)) return 'translation';
+    if (/تفسير|الخلاصة/.test(n)) return 'tafsir';
+    if (/فتاوى|الفتاوى|الاختيارات/.test(n)) return 'fatwa';
+    if (/أذكار|الرقية|تكبيرات/.test(n)) return 'azkar';
+    if (/صحيح|رياض الصالحين|الأدب المفرد|مسند|سنن|الشمائل/.test(n)) return 'hadith';
+    if (/السيرة|قصص|صور من حياة|ظلال|فضل شهر/.test(n)) return 'lessons';
+    return 'quran';
+  }
+
+  /* القائمة الموحدة (بدون تكرار الرابط) */
+  var ALL = [], seen = {};
+  function push(r) {
+    if (!r.url || seen[r.url]) return;
+    seen[r.url] = 1; ALL.push(r);
+  }
+  (window.RADIOS_DATA || []).forEach(function (r) {
+    push({ name: r.name, url: r.url, desc: '', cat: classify(r.name), kind: 'audio' });
+  });
+  RAW_RADIOS.forEach(function (p) {
+    var url = p[1].indexOf('http') === 0 ? p[1] : QURANGO + p[1];
+    push({ name: p[0], url: url, desc: '', cat: classify(p[0]), kind: 'audio' });
+  });
+  EXTRA_RADIOS.forEach(function (r) { push({ name: r.name, url: r.url, desc: '', cat: r.cat, kind: 'audio' }); });
+  TV_CHANNELS.forEach(function (r) { push({ name: r.name, url: r.url, desc: 'بث مباشر', cat: 'tv', kind: 'tv' }); });
+  window.AF_RADIOS = ALL;
+
+  function norm(t) { return String(t || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+  function card(r, i) {
+    var icon = r.kind === 'tv' ? 'fa-tv' : 'fa-broadcast-tower';
+    return '<div class="radio-card" data-ri="' + i + '">' +
+      '<div class="radio-icon"><i class="fas ' + icon + '"></i></div>' +
+      '<div class="radio-info"><div class="radio-name">' + esc(r.name) + '</div>' +
+      '<div class="radio-desc">' + esc(r.desc || (r.kind === 'tv' ? 'بث مباشر' : 'بث مباشر للصوت')) + '</div></div>' +
+      '<div><i class="fas fa-play"></i></div></div>';
+  }
+
+  var tab = 'quran';
+  function render() {
+    var c = document.getElementById('dynamicView');
+    if (!c) return;
+    var tabs = CATS.map(function (t) {
+      var on = tab === t[0];
+      return '<button type="button" class="rad-tab' + (on ? ' on' : '') + '" data-rt="' + t[0] + '" aria-pressed="' + on + '">' + esc(t[1]) + '</button>';
+    }).join('');
+    var list = ALL.map(function (r, i) { return { r: r, i: i }; }).filter(function (x) { return x.r.cat === tab; });
+    c.innerHTML =
+      '<div style="margin:0 24px 12px">' +
+        '<div class="rad-tabs">' + tabs + '</div>' +
+        '<input type="search" id="axRadioSearch" placeholder="ابحث عن إذاعة..." aria-label="ابحث عن إذاعة" style="display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2,var(--surface));color:var(--text);font-family:inherit;font-size:.92rem;outline:none">' +
+      '</div>' +
+      '<div id="axRadioList">' +
+        (list.length ? list.map(function (x) { return card(x.r, x.i); }).join('') :
+          '<div class="ax-muted" style="text-align:center;padding:30px 24px">لا توجد إذاعات في هذا القسم بعد</div>') +
+      '</div>';
+
+    c.querySelectorAll('.rad-tab').forEach(function (b) {
+      b.addEventListener('click', function () { tab = b.getAttribute('data-rt'); render(); });
+    });
+    var q = document.getElementById('axRadioSearch');
+    q.addEventListener('input', function () {
+      var v = norm(q.value);
+      c.querySelectorAll('#axRadioList .radio-card').forEach(function (el) {
+        el.style.display = (!v || norm(el.textContent).indexOf(v) !== -1) ? '' : 'none';
+      });
+    });
+  }
+  window.showRadiosView = render;
+
+  /* تشغيل: الصوت من مشغّل الموقع، والقنوات بمشغّل فيديو */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-ri]');
+    if (!el) return;
+    var r = ALL[+el.getAttribute('data-ri')];
+    if (!r) return;
+    if (r.kind === 'tv') openTv(r);
+    else if (window.playRadio) window.playRadio(r.url, r.name);
+  });
+
+  /* مشغّل القنوات (HLS) */
+  var hlsLoading = null;
+  function loadHls() {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    if (!hlsLoading) hlsLoading = new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1';
+      s.onload = function () { res(window.Hls); };
+      s.onerror = function () { rej(new Error('hls')); };
+      document.head.appendChild(s);
+    });
+    return hlsLoading;
+  }
+
+  function openTv(r) {
+    var old = document.querySelector('.ax-tv-overlay'); if (old) old.remove();
+    var box = document.createElement('div');
+    box.className = 'ax-tv-overlay';
+    box.style.cssText = 'position:fixed;inset:0;z-index:10020;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;box-sizing:border-box';
+    box.innerHTML = '<div style="width:100%;max-width:760px">' +
+      '<div style="display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:10px">' +
+        '<b style="flex:1">' + esc(r.name) + '</b>' +
+        '<button type="button" data-tvclose style="border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:12px;width:38px;height:38px;cursor:pointer"><i class="fas fa-times"></i></button>' +
+      '</div>' +
+      '<video id="axTvVideo" controls playsinline autoplay style="width:100%;border-radius:14px;background:#000"></video>' +
+      '</div>';
+    document.body.appendChild(box);
+    var video = box.querySelector('#axTvVideo');
+    var hls = null;
+    function close() { if (hls) hls.destroy(); video.pause(); box.remove(); }
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('[data-tvclose]')) close(); });
+
+    if (video.canPlayType('application/vnd.apple.mpegurl')) { video.src = r.url; return; }
+    loadHls().then(function (H) {
+      if (!H.isSupported()) { if (window.toast) toast('هذا المتصفح لا يدعم تشغيل القناة'); return; }
+      hls = new H();
+      hls.loadSource(r.url);
+      hls.attachMedia(video);
+      hls.on(H.Events.ERROR, function (ev, d) { if (d && d.fatal && window.toast) toast('تعذر تشغيل القناة الآن'); });
+    }).catch(function () { if (window.toast) toast('تعذر تحميل مشغّل الفيديو'); });
+  }
+
+  /* إذاعات داخل قسم الحديث والأذكار */
+  function addStrip(cat, title) {
+    var c = document.getElementById('dynamicView');
+    if (!c) return;
+    var items = ALL.map(function (r, i) { return { r: r, i: i }; }).filter(function (x) { return x.r.cat === cat; });
+    if (!items.length) return;
+    var wrap = document.createElement('details');
+    wrap.className = 'ax-radio-strip';
+    wrap.style.cssText = 'margin:0 16px 12px;border:1px solid var(--border);border-radius:16px;padding:10px 12px;background:var(--surface,transparent)';
+    wrap.innerHTML = '<summary style="cursor:pointer;font-weight:700;color:var(--primary,#D4AF37);padding:4px 2px">🔊 ' + esc(title) + ' (' + items.length + ')</summary>' +
+      '<div style="margin-top:8px">' + items.map(function (x) { return card(x.r, x.i); }).join('') + '</div>';
+    c.insertBefore(wrap, c.firstChild);
+  }
+
+  var _hadith = window.showHadithView;
+  window.showHadithView = function () { _hadith && _hadith(); addStrip('hadith', 'إذاعات الحديث'); };
+  var _azkar = window.showAzkarView;
+  window.showAzkarView = function () { _azkar && _azkar(); addStrip('azkar', 'إذاعات الأذكار والرقية'); };
+})(window.AlFath);
