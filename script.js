@@ -1201,6 +1201,7 @@ function showSection(section, title, desc, icon) {
     else if (section === 'ruqyah') showRuqyahView();
     else if (section === 'api') showApiView();
     else if (section === 'dawah') showDawahView();
+    else if (section === 'ayahpicker') { if (window.showAyahpickerView) window.showAyahpickerView(); }
     
     
     
@@ -1506,7 +1507,7 @@ async function loadPage(page) {
                 if (sp) { body += `<div class="mq-bismillah">${sp.bism}</div>`; text = sp.rest; }
             }
         }
-        body += `<span class="mq-ayah">${text}</span><span class="mq-num">${toArabicNum(a.numberInSurah)}</span> `;
+        body += `<span class="mq-ayah">${escapeChatHTML(text)}</span><span class="mq-num">${toArabicNum(a.numberInSurah)}</span> `;
     });
 
     const first = entries[0];
@@ -1700,7 +1701,7 @@ async function openFullscreenReader(startPage) {
                     if (sp) { body += `<div style="text-align:center; font-family:'Amiri',serif; color:var(--primary); font-size:1.2rem; margin-bottom:15px;">${sp.bism}</div>`; text = sp.rest; }
                 }
             }
-            body += `<span style="font-family:'Amiri',serif; font-size:1.5rem; line-height:2.2; color:var(--text);">${text}</span><span style="display:inline-block; background:#F59E0B; color:#000; border-radius:50%; width:28px; height:28px; text-align:center; line-height:28px; font-size:0.85rem; font-weight:bold; margin: 0 4px; vertical-align:middle;">${toArabicNum(a.numberInSurah)}</span> `;
+            body += `<span style="font-family:'Amiri',serif; font-size:1.5rem; line-height:2.2; color:var(--text);">${escapeChatHTML(text)}</span><span style="display:inline-block; background:#F59E0B; color:#000; border-radius:50%; width:28px; height:28px; text-align:center; line-height:28px; font-size:0.85rem; font-weight:bold; margin: 0 4px; vertical-align:middle;">${toArabicNum(a.numberInSurah)}</span> `;
         });
 
         const first = entries[0];
@@ -3433,7 +3434,7 @@ function getCurrentTypeMax() {
 
 
 function shareWebsite() {
-    const url = window.location.href;
+    const url = 'https://alfathplatform.vercel.app/';
     const title = "منصة الفتح - منصة إسلامية شاملة";
     const text = "منصة الفتح | أكبر منصة إسلامية شاملة: قرآن، أذكار، أوقات الصلاة، أحاديث، أدعية، دروس الإسلام، وأكثر...";
     
@@ -4393,6 +4394,84 @@ function getUnknownResponse() {
     return suggestions[Math.floor(Math.random() * suggestions.length)];
 }
 
+// بحث موسّع داخل المحتوى المحلي للمنصة
+function aiNormalize(value) {
+    return String(value || '').toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+        .replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function searchAlFathLibrary(message) {
+    const q = aiNormalize(message);
+    if (q.length < 3) return null;
+    const matches = [];
+    const add = (kind, title, body, source) => {
+        const hay = aiNormalize(title + ' ' + body);
+        const terms = q.split(' ').filter(w => w.length > 2);
+        if (terms.length && terms.some(w => hay.includes(w))) {
+            matches.push({ kind, title, body, source: source || '' });
+        }
+    };
+
+    if (typeof HADITHS_DATA !== 'undefined' && (q.includes('حديث') || q.includes('صبر') || q.includes('رحم') || q.includes('صدق'))) {
+        HADITHS_DATA.forEach(h => add('📜 حديث نبوي', h.text, h.explanation, h.source));
+    }
+    if (typeof DUAS_DATA !== 'undefined' && (q.includes('دعاء') || q.includes('دعا') || q.includes('رزق') || q.includes('هم') || q.includes('سفر'))) {
+        Object.values(DUAS_DATA).forEach(group => (Array.isArray(group) ? group : []).forEach(d => add('🤲 دعاء', d.name, d.text, d.source)));
+    }
+    if (typeof AZKAR_COMPLETE !== 'undefined' && (q.includes('ذكر') || q.includes('اذكار') || q.includes('صباح') || q.includes('مساء') || q.includes('نوم'))) {
+        Object.entries(AZKAR_COMPLETE).forEach(([group, rows]) => (Array.isArray(rows) ? rows : []).forEach(d => add('🌅 ذكر', group, d.text, d.count ? 'التكرار: ' + d.count : '')));
+    }
+    if (typeof ASMAUL_HUSNA !== 'undefined' && (q.includes('اسماء') || q.includes('اسم الله') || q.includes('اسماء الله'))) {
+        ASMAUL_HUSNA.forEach(n => add('✨ من أسماء الله الحسنى', n.name, n.meaning));
+    }
+    if (typeof ALL_QUESTIONS !== 'undefined' && (q.includes('سؤال') || q.includes('كم') || q.includes('ما هي') || q.includes('من هو'))) {
+        ALL_QUESTIONS.forEach(item => {
+            const answer = item.options && item.options[item.correct] ? item.options[item.correct] : '';
+            add('❓ سؤال ديني', item.question, answer + ' ' + (item.explanation || ''));
+        });
+    }
+    if (!matches.length) return null;
+    const unique = [];
+    const seen = new Set();
+    matches.forEach(m => {
+        const key = m.kind + m.title;
+        if (!seen.has(key) && unique.length < 3) { seen.add(key); unique.push(m); }
+    });
+    return unique.map(m => `${m.kind}\n${m.title}\n${m.body}${m.source ? '\n📚 ' + m.source : ''}`).join('\n\n──────────\n\n');
+}
+
+async function aiRespondEnhanced(userMessage) {
+    const local = searchAlFathLibrary(userMessage);
+    if (local) return 'وجدت لك محتوى مرتبطاً بسؤالك من مكتبة منصة الفتح:\n\n' + local;
+    const raw = String(userMessage || '').trim();
+    if (raw.length >= 4 && /(آية|ايه|القران|القرآن|سورة)/.test(raw)) {
+        try {
+            const surahs = await getLocalQuran();
+            const norm = aiNormalize(raw.replace(/القرآن|القران|آية|ايه|سورة/g, ' '));
+            const stopWords = new Set(['عن','في','من','الى','إلى','ما','هو','هي','هذا','هذه','التي','الذي','مع','كيف','اريد','ابحث']);
+            const words = norm.split(' ').filter(w => w.length > 2 && !stopWords.has(w));
+            const found = [];
+            surahs.forEach((surah, si) => (surah.ayahs || []).forEach(ayah => {
+                const txt = aiNormalize(ayah.text);
+                if (words.length && words.some(w => txt.includes(w)) && found.length < 3) {
+                    const name = (SURAHS_FULL[si] && SURAHS_FULL[si].name) || surah.name || ('رقم ' + (si + 1));
+                    found.push(`﴿ ${ayah.text} ﴾\nسورة ${name} · الآية ${ayah.numberInSurah}`);
+                }
+            }));
+            if (found.length) return 'هذه آيات وجدتها في نص المصحف:\n\n' + found.join('\n\n');
+        } catch (e) {}
+    }
+    return aiRespond(userMessage);
+}
+
+function escapeChatHTML(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[ch]));
+}
+
 // دالة الرد الرئيسية
 function aiRespond(userMessage) {
     if (!userMessage || userMessage.trim() === "") {
@@ -4499,7 +4578,14 @@ function openAIChat() {
                 </div>
             </div>
         </div>
-        <div style="padding: 16px; border-top: 1px solid var(--border); background: var(--surface); display: flex; gap: 10px;">
+        <div class="af-ai-suggestions" style="display:flex;gap:7px;overflow-x:auto;padding:8px 12px;background:var(--bg);border-top:1px solid var(--border)">
+            <button type="button" data-ai-prompt="ابحث عن آية عن الصبر">آية عن الصبر</button>
+            <button type="button" data-ai-prompt="أذكار الصباح">أذكار الصباح</button>
+            <button type="button" data-ai-prompt="دعاء الهم والحزن">دعاء الهم</button>
+            <button type="button" data-ai-prompt="حديث عن الرحمة">حديث عن الرحمة</button>
+            <button type="button" data-ai-prompt="ما أسماء الله الحسنى؟">أسماء الله</button>
+        </div>
+        <div style="padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface); display: flex; gap: 10px;">
             <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." style="
                 flex: 1;
                 padding: 12px 16px;
@@ -4541,17 +4627,28 @@ function openAIChat() {
         
         addTypingIndicator();
         
-        setTimeout(() => {
-            removeTypingIndicator();
-            const response = aiRespond(userMessage);
-            addMessage(response, 'ai');
-        }, 500 + Math.random() * 500);
+        setTimeout(async () => {
+            try {
+                const response = await aiRespondEnhanced(userMessage);
+                removeTypingIndicator();
+                addMessage(response, 'ai');
+            } catch (error) {
+                removeTypingIndicator();
+                addMessage('تعذر إكمال البحث الآن. حاول مرة أخرى بعد قليل.', 'ai');
+            }
+        }, 350);
     }
     
     sendBtn.onclick = sendMessage;
     chatInput.onkeypress = (e) => {
         if (e.key === 'Enter') sendMessage();
     };
+    chatModal.querySelectorAll('[data-ai-prompt]').forEach(button => {
+        button.addEventListener('click', () => {
+            chatInput.value = button.getAttribute('data-ai-prompt') || '';
+            sendMessage();
+        });
+    });
     
     function addMessage(text, sender) {
         const messagesDiv = document.getElementById('chatMessages');
@@ -4564,7 +4661,7 @@ function openAIChat() {
         if (sender === 'user') {
             messageDiv.innerHTML = `
                 <div style="background: var(--primary); border-radius: 18px; padding: 10px 16px; max-width: 85%; color: #000;">
-                    ${text}
+                    ${escapeChatHTML(text)}
                 </div>
                 <div style="width: 32px; height: 32px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <i class="fas fa-user" style="color: #000; font-size: 0.9rem;"></i>
@@ -4576,7 +4673,7 @@ function openAIChat() {
                     <i class="fas fa-robot" style="color: #000; font-size: 0.9rem;"></i>
                 </div>
                 <div style="background: var(--surface); border-radius: 18px; padding: 10px 16px; max-width: 85%; border: 1px solid var(--border); white-space: pre-wrap;">
-                    ${text}
+                    ${escapeChatHTML(text)}
                 </div>
             `;
         }
@@ -4783,14 +4880,14 @@ async function showTafseerForAyah(ayahId, ayahText, surahName, ayahNum) {
         const resultDiv = document.getElementById('tafseerResult');
         resultDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري تحميل التفسير الميسر...';
         const text = await fetchTafseerMuyassar(ayahId);
-        resultDiv.innerHTML = `<strong>📘 التفسير الميسر:</strong><br>${text}`;
+        resultDiv.innerHTML = `<strong>📘 التفسير الميسر:</strong><br>${escapeChatHTML(text)}`;
     };
     
     document.getElementById('btnJalalayn').onclick = async () => {
         const resultDiv = document.getElementById('tafseerResult');
         resultDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري تحميل تفسير الجلالين...';
         const text = await fetchTafseerJalalayn(ayahId);
-        resultDiv.innerHTML = `<strong>📙 تفسير الجلالين:</strong><br>${text}`;
+        resultDiv.innerHTML = `<strong>📙 تفسير الجلالين:</strong><br>${escapeChatHTML(text)}`;
     };
 }
 

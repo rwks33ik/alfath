@@ -1,15 +1,34 @@
-/* منصة الفتح — Service Worker: يفتح الموقع بدون إنترنت */
-const VERSION = 'alfath-v4';
+/* منصة الفتح — Service Worker v5
+   - الملفات الأساسية تُخزَّن عند التثبيت، والفتح يقرأ من الكاش فوراً (بدون انتظار الشبكة)
+   - التحديث يصير بالخلفية، فيظهر في الفتحة الجاية
+   - الملفات الكبيرة (المصحف، القصص، الأصوات) تُحمَّل بالخلفية بعد التفعيل ولا تؤخر الفتح */
+const VERSION = 'alfath-v5';
 const STORIES = ['Adam.txt', 'Idris.txt', 'Noah.txt', 'Hud.txt', 'Saleh.txt', 'Ibrahim.txt', 'Lut.txt', 'Ismail.txt', 'Ishaq.txt', 'Yaqub.txt', 'Yusuf.txt', 'Ayyub.txt', 'Shuayb.txt', 'Musa.txt', 'Harun.txt', 'Dawud.txt', 'Sulaiman.txt', 'Ilyas.txt', 'Alyasa.txt', 'Yunus.txt', 'DhulKifl.txt', 'Zakariya.txt', 'Yahya.txt', 'Isa.txt', 'Muhammad.txt', 'cave.txt', 'dhulqarnain.txt', 'sabbath.txt', 'ditch.txt', 'elephant.txt', 'qarun.txt', 'balqis.txt', 'garden.txt', 'rass.txt', 'aikah.txt', 'tubba.txt', 'village.txt', 'luqman.txt', 'uzair.txt', 'talut.txt'];
-const CORE = ['./', 'index.html', 'script.js', 'features.js', 'style.css', 'manifest.json', 'favicon-48x48.png', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png', 'favicon.ico', 'app-icon-192.png', 'app-icon-512.png', 'app-icon-maskable-512.png', 'quran.json', 'audio/adhan.mp3', 'audio/adhan-fajr.mp3', ...STORIES];
+
+// ملفات الواجهة: تُقرأ فوراً من الكاش
+const SHELL = ['./', 'index.html', 'script.js', 'features.js', 'style.css', 'reciters-data.js', 'manifest.json', 'favicon-48x48.png', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png', 'favicon.ico', 'app-icon-192.png', 'app-icon-512.png', 'app-icon-maskable-512.png'];
+// ملفات كبيرة وثابتة: تُحمَّل بالخلفية وتُقرأ من الكاش مباشرة
+const DATA = ['quran.json', 'audio/adhan.mp3', 'audio/adhan-fajr.mp3', ...STORIES];
 const THIRD = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'api.alquran.cloud', 'everyayah.com', 'api.aladhan.com'];
 
+function isBig(path) { return DATA.indexOf(path) > -1 || path.indexOf('audio/') === 0; }
+
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+  // ننتظر الملفات الأساسية فقط، ثم نفعّل النسخة الجديدة فوراً
+  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION && k.indexOf('alfath-audio') !== 0).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const ks = await caches.keys();
+    await Promise.all(ks.filter((k) => k !== VERSION && k.indexOf('alfath-audio') !== 0).map((k) => caches.delete(k)));
+    await self.clients.claim();
+    // تحميل الملفات الكبيرة بالخلفية، واحداً بعد واحد حتى لا يثقل الجهاز
+    const c = await caches.open(VERSION);
+    for (const u of DATA) {
+      try { if (!(await c.match(u))) await c.add(u); } catch (err) {}
+    }
+  })());
 });
 
 function rangeFromCache(req, res) {
@@ -47,11 +66,17 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // نفس النطاق: الشبكة أولاً ثم الكاش
-  e.respondWith(fetch(req).then((r) => {
-    if (r && r.ok) { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
-    return r;
-  }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
+  // نفس النطاق: من الكاش فوراً، والشبكة تحدّث الكاش بالخلفية
+  const path = url.pathname.replace(/^\//, '');
+  e.respondWith(caches.open(VERSION).then((c) => c.match(req, { ignoreSearch: true }).then((hit) => {
+    if (hit && isBig(path)) return hit;
+    const net = fetch(req).then((r) => {
+      if (r && r.ok) c.put(req, r.clone());
+      return r;
+    }).catch(() => null);
+    if (hit) return hit; // الفتح يبدأ فوراً، والتحديث يكمل بالخلفية
+    return net.then((r) => r || (req.mode === 'navigate' ? c.match('index.html') : Response.error()));
+  })));
 });
 
 self.addEventListener('notificationclick', (e) => {

@@ -234,6 +234,10 @@
               <i class="fas fa-play"></i>
               <span>تشغيل تلاوة عشوائية</span>
             </button>
+            <button class="hero-btn hero-ayah-pick-btn" type="button" onclick="openAyahPicker()">
+              <i class="fas fa-search"></i>
+              <span>اختيار آية</span>
+            </button>
           </div>
         </div>
         <div class="hero-decoration" aria-hidden="true">
@@ -462,6 +466,12 @@
             <span>مشاركة آية</span>
           </button>
         </div>
+        <div class="brand-assistant-row">
+          <button class="brand-action brand-assistant-action" type="button" onclick="AlFath.assistant.open()">
+            <span class="brand-action__icon" style="--accent:#16A085;"><i class="fas fa-robot"></i></span>
+            <span>مساعد الفتح 🤖</span>
+          </button>
+        </div>
       </section>
 
       <footer class="footer">
@@ -672,9 +682,9 @@
 
 <audio id="audioPlayer"></audio>
 
-<script src="reciters-data.js"></script>
-<script src="script.js"></script>
-<script src="features.js"></script>
+<script defer src="reciters-data.js"></script>
+<script defer src="script.js"></script>
+<script defer src="features.js"></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -2069,18 +2069,74 @@ body.in-section .header { display: none; }
 }
 .ayah-share-top:active { transform: scale(0.96); }
 
-/* تبويبات الإذاعة: القرآن / الدروس */
-.rad-tabs { display: flex; gap: 8px; }
-.rad-tab {
-  flex: 1; padding: 9px 10px; border-radius: 12px; cursor: pointer;
-  font-family: inherit; font-size: .9rem; font-weight: 700;
-  border: 1px solid var(--border); background: transparent; color: var(--text);
+
+/* زر اختيار آية بجوار تشغيل التلاوة العشوائية */
+.hero-actions { display:flex; gap:9px; flex-wrap:wrap; align-items:center; }
+.hero-ayah-pick-btn {
+  background:rgba(11,18,32,.12);
+  color:#0B1220;
+  border:1px solid rgba(11,18,32,.35);
+  box-shadow:none;
 }
-.rad-tab.on { background: var(--primary, #D4AF37); color: #000; border-color: transparent; }
+.hero-ayah-pick-btn:hover { background:rgba(11,18,32,.2); }
+.hero-ayah-pick-btn:active { transform:scale(.97); }
+@media (max-width:420px) {
+  .hero-actions { gap:7px; }
+  .hero-actions .hero-btn { padding:10px 12px; font-size:.8rem; }
+}
 
-/* تبويبات الإذاعة تتمرر أفقياً عند كثرة الأقسام */
-.rad-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
-.rad-tab { flex: 0 0 auto; white-space: nowrap; }
 
-/* زر الرجوع في كل الأقسام: على الشمال */
-.active-back { order: 99; margin-inline-start: auto; }
+/* مساعد الفتح: اقتراحات سريعة وواجهة مرنة */
+.af-ai-suggestions button {
+  flex:0 0 auto; border:1px solid var(--border); border-radius:999px;
+  padding:7px 11px; background:var(--surface-2); color:var(--text);
+  font:inherit; font-size:.76rem; cursor:pointer;
+}
+.af-ai-suggestions button:active { transform:scale(.97); }
+#aiChatModal { max-width:calc(100vw - 24px) !important; max-height:calc(100dvh - 110px) !important; }
+#aiChatModal #chatMessages > div > div:last-child { overflow-wrap:anywhere; line-height:1.85; }
+@media (max-width:520px) {
+  #aiChatModal {
+    right:12px !important; left:12px !important; bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important;
+    width:auto !important; max-width:none !important; height:min(570px,calc(100dvh - 105px)) !important;
+    max-height:calc(100dvh - 105px) !important;
+  }
+}
+
+/* تثبيت زري التلاوة واختيار الآية بجانب بعضهما */
+.hero-content { max-width: 100%; }
+.hero-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+.hero-actions .hero-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 6px;
+  padding: 10px 9px;
+  font-size: clamp(.68rem, 2.5vw, .84rem);
+}
+@media (max-width: 380px) {
+  .hero-actions { gap: 6px; }
+  .hero-actions .hero-btn { padding: 9px 6px; gap: 4px; font-size: .68rem; }
+}
+
+
+/* زر اختيار الآية: واضح ومستقل عن زر مشاركة الآية */
+.hero-actions { display:flex; flex-wrap:nowrap; align-items:stretch; gap:10px; }
+.hero-actions .hero-btn { flex:1 1 0; min-width:0; justify-content:center; }
+.hero-ayah-pick-btn { background:linear-gradient(135deg,#fff8df,#f3d889); color:#4b3500; border:2px solid #d4a72c; box-shadow:0 4px 14px rgba(212,167,44,.24); font-weight:800; }
+.hero-ayah-pick-btn i { font-size:1.08em; }
+.hero-ayah-pick-btn:hover { background:linear-gradient(135deg,#fff1bf,#edca68); }
+@media (max-width:420px) { .hero-actions { gap:7px; } .hero-actions .hero-btn { padding:11px 8px; font-size:.76rem; white-space:nowrap; } }
+.brand-assistant-row { display:flex; justify-content:center; margin:14px auto 0; padding-top:12px; border-top:1px solid var(--border); }
+.brand-assistant-action { min-width:130px; flex:0 0 auto; color:var(--text); font-weight:800; }
+.brand-assistant-action .brand-action__icon { width:54px; height:54px; font-size:1.45rem; }
+
+/* زر الرجوع في شريط القسم: على الشمال بدل اليمين */
+.active-section-bar > .active-back { order: 99; margin-inline-start: 8px; }
